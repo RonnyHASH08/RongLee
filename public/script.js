@@ -102,7 +102,11 @@ upload.addEventListener("change", function(event){
 
 deleteSelected.addEventListener("click", function(){
 
-    const selectedCards = document.querySelectorAll(".book-card.selected");
+    const selectedCards = document.querySelectorAll(
+
+        ".book-card.selected"
+
+    );
 
     const selectedIndexes = [];
 
@@ -116,13 +120,37 @@ deleteSelected.addEventListener("click", function(){
 
     });
 
-    books = books.filter((book, index) => {
+    // DELETE FROM BACKEND
 
-        return !selectedIndexes.includes(index);
+    selectedIndexes.reverse().forEach(index => {
+
+        fetch(
+
+            `/deleteBook/${encodeURIComponent(books[index].title)}`,
+
+            {
+
+                method: "DELETE"
+
+            }
+
+        )
+
+        .then(() => {
+
+            books.splice(index, 1);
+
+            displayBooks();
+
+        })
+
+        .catch(error => {
+
+            console.error(error);
+
+        });
 
     });
-
-    displayBooks();
 
 });
 
